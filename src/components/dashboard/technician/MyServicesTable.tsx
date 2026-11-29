@@ -139,7 +139,7 @@ export default function MyServicesTable({ technician }: Props) {
 
   return (
     <>
-      {services.length === 0 ? (
+      {services?.length === 0 ? (
         <div className="rounded-2xl border border-gray-100 bg-white p-12 text-center">
           <BriefcaseBusiness className="mx-auto size-10 text-emerald-500" />
 
@@ -168,7 +168,7 @@ export default function MyServicesTable({ technician }: Props) {
               </thead>
 
               <tbody className="divide-y divide-gray-100">
-                {services.map((service) => (
+                {services?.map((service) => (
                   <tr key={service._id} className="text-sm">
                     <td className="px-5 py-4">
                       <div className="flex min-w-48 items-center gap-3">

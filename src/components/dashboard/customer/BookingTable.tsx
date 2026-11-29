@@ -66,7 +66,7 @@ export default function BookingTable() {
     );
   }
 
-  if (!bookings.length) {
+  if (!bookings?.length) {
     return (
       <div className="rounded-2xl border border-gray-100 bg-white p-12 text-center">
         <CreditCard className="mx-auto size-10 text-emerald-500" />
@@ -100,7 +100,7 @@ export default function BookingTable() {
           </thead>
 
           <tbody className="divide-y divide-gray-100">
-            {bookings.map((booking) => (
+            {bookings?.map((booking) => (
               <tr key={booking._id} className="text-sm">
                 <td className="px-5 py-4">
                   <div className="flex min-w-48 items-center gap-3">
@@ -152,7 +152,7 @@ export default function BookingTable() {
 
       {/* Mobile booking cards */}
       <div className="space-y-4 md:hidden">
-        {bookings.map((booking) => (
+        {bookings?.map((booking) => (
           <div
             key={booking._id}
             className="rounded-2xl border border-gray-100 bg-white p-4"

@@ -57,7 +57,7 @@ export default function PaymentTable() {
     );
   }
 
-  if (!payments.length) {
+  if (!payments?.length) {
     return (
       <div className="rounded-2xl border border-gray-100 bg-white p-12 text-center">
         <Receipt className="mx-auto size-10 text-emerald-500" />
@@ -86,7 +86,7 @@ export default function PaymentTable() {
         </thead>
 
         <tbody className="divide-y divide-gray-100">
-          {payments.map((payment) => (
+          {payments?.map((payment) => (
             <tr key={payment._id} className="text-sm">
               <td className="px-5 py-5 font-semibold text-gray-900">
                 {payment.service?.title ?? payment.serviceTitle}

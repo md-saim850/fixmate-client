@@ -31,7 +31,7 @@ export default function RequestsTable({
     );
   }
 
-  if (bookings.length === 0) {
+  if (bookings?.length === 0) {
     return (
       <div className="flex min-h-64 flex-col items-center justify-center rounded-xl border bg-white p-6 text-center">
         <ClipboardList size={42} className="mb-3 text-gray-300" />
@@ -66,7 +66,7 @@ export default function RequestsTable({
           </thead>
 
           <tbody className="divide-y divide-gray-100">
-            {bookings.map((booking) => (
+            {bookings?.map((booking) => (
               <RequestRow
                 key={booking._id}
                 booking={booking}

@@ -52,7 +52,7 @@ export default function TransactionsTable() {
             </p>
 
             <h2 className="mt-1 text-3xl font-bold">
-              ৳{totalRevenue.toLocaleString()}
+              ৳{totalRevenue?.toLocaleString()}
             </h2>
           </div>
         </div>
@@ -73,7 +73,7 @@ export default function TransactionsTable() {
           </thead>
 
           <tbody className="divide-y divide-gray-100">
-            {transactions.map((transaction) => (
+            {transactions?.map((transaction) => (
               <tr
                 key={transaction._id}
                 className="hover:bg-gray-50"
@@ -106,7 +106,7 @@ export default function TransactionsTable() {
           </tbody>
         </table>
 
-        {!loading && transactions.length === 0 && (
+        {!loading && transactions?.length === 0 && (
           <p className="p-8 text-center text-gray-500">
             No transactions found.
           </p>

@@ -84,7 +84,7 @@ export default function UsersTable({ currentUserId }: Props) {
         </thead>
 
         <tbody className="divide-y divide-gray-100">
-          {users.map((user) => {
+          {users?.map((user) => {
             const isSelf = user._id === currentUserId;
             const avatarUrl = user.avatar || user.image;
 
@@ -162,7 +162,7 @@ export default function UsersTable({ currentUserId }: Props) {
         </tbody>
       </table>
 
-      {users.length === 0 && (
+      {users?.length === 0 && (
         <p className="p-8 text-center text-gray-500">
           No users found.
         </p>

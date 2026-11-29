@@ -110,7 +110,7 @@ export default function ServicesTable() {
           </thead>
 
           <tbody className="divide-y divide-gray-100">
-            {services.map((service) => (
+            {services?.map((service) => (
               <tr key={service._id} className="hover:bg-gray-50">
                 <td className="px-5 py-4 font-medium text-gray-900">
                   {service.title}
@@ -160,7 +160,7 @@ export default function ServicesTable() {
           </tbody>
         </table>
 
-        {!loading && services.length === 0 && (
+        {!loading && services?.length === 0 && (
           <p className="p-8 text-center text-gray-500">
             No services found.
           </p>

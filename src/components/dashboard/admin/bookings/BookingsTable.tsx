@@ -71,7 +71,7 @@ export default function BookingsTable() {
           </thead>
 
           <tbody className="divide-y divide-gray-100">
-            {bookings.map((booking) => (
+            {bookings?.map((booking) => (
               <tr key={booking._id} className="hover:bg-gray-50">
                 <td className="px-5 py-4 font-medium text-gray-900">
                   {booking.service?.title || "Unknown"}
@@ -105,7 +105,7 @@ export default function BookingsTable() {
           </tbody>
         </table>
 
-        {!loading && bookings.length === 0 && (
+        {!loading && bookings?.length === 0 && (
           <p className="p-8 text-center text-gray-500">
             No bookings found.
           </p>
