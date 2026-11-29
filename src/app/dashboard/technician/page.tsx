@@ -67,21 +67,21 @@ export default async function TechnicianDashboard() {
       <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
         <StatCard
           title="Total Services"
-          value={status.totalServices}
+          value={status?.totalServices ?? 0}
           description="All services you have created"
           icon={BriefcaseBusiness}
         />
 
         <StatCard
           title="Approved Services"
-          value={status.approvalServices}
+          value={status?.approvalServices ?? 0}
           description="Services visible to customers"
           icon={CheckCircle2}
         />
 
         <StatCard
           title="Pending Requests"
-          value={status.pendingRequests}
+          value={status?.pendingRequests ?? 0}
           description="Services waiting for admin approval"
           icon={Clock}
         />
