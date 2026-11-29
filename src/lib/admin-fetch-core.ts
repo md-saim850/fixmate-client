@@ -9,6 +9,10 @@ export async function adminFetchCore<T>(
     throw new Error("API URL is not configured");
   }
 
+  if(!token){
+    throw new Error("UnAuthorized!");
+  }
+
   const res = await fetch(`${API_URL}${endpoint}`, {
     ...options,
     headers: {

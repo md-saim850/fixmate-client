@@ -9,5 +9,9 @@ export async function adminFetch<T>(
 ): Promise<T> {
   const token = await getClientToken();
 
+  if(!token){
+    throw new Error("UnAuthorized!");
+  }
+
   return adminFetchCore<T>(endpoint, token, options);
 }
