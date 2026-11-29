@@ -134,25 +134,28 @@ export default function ServicesTable() {
 
                 <td className="px-5 py-4">
                   <div className="flex gap-2">
-                    <button
-                      disabled={actionLoading === service._id}
-                      onClick={() =>
-                        updateApproval(service._id, "approved")
-                      }
-                      className="rounded-lg bg-green-600 px-3 py-2 text-xs font-medium text-white hover:bg-green-700 disabled:opacity-50"
-                    >
-                      Approve
-                    </button>
 
-                    <button
-                      disabled={actionLoading === service._id}
-                      onClick={() =>
-                        updateApproval(service._id, "rejected")
-                      }
-                      className="rounded-lg bg-red-50 px-3 py-2 text-xs font-medium text-red-600 hover:bg-red-100 disabled:opacity-50"
-                    >
-                      Reject
-                    </button>
+                    {service.approvalStatus === 'rejected' ? (
+                      <button
+                        disabled={actionLoading === service._id}
+                        onClick={() =>
+                          updateApproval(service._id, "approved")
+                        }
+                        className="rounded-lg bg-green-600 px-3 py-2 text-xs font-medium text-white hover:bg-green-700 disabled:opacity-50"
+                      >
+                        Approve
+                      </button>
+                    ):(
+                      <button
+                        disabled={actionLoading === service._id}
+                        onClick={() =>
+                          updateApproval(service._id, "rejected")
+                        }
+                        className="rounded-lg bg-red-50 px-3 py-2 text-xs font-medium text-red-600 hover:bg-red-100 disabled:opacity-50"
+                      >
+                        Reject
+                      </button>
+                    )}
                   </div>
                 </td>
               </tr>

@@ -6,6 +6,7 @@ import { CalendarDays, ShieldCheck, Wallet, MapPin } from "lucide-react";
 import { toast } from "sonner";
 import type { Service } from "@/types/service";
 import { getClientToken } from "@/lib/get-client-token";
+import { redirect } from "next/navigation";
 
 export function BookingCard({ service }: { service: Service }) {
   const [date, setDate] = useState("");
@@ -14,6 +15,14 @@ export function BookingCard({ service }: { service: Service }) {
   const [address, setAddress] = useState("");
 
 const handleBooking = async () => {
+
+  const token = await getClientToken();
+  if(!token){
+    redirect("/sign-in");
+  }
+
+
+
   if (!date || !problemDescription.trim() || !address.trim()) {
     toast.error("Please fill in all required fields");
     return;
@@ -32,8 +41,6 @@ const handleBooking = async () => {
       status: "pending",
       createdAt: new Date(),
     };
-
-    const token = await getClientToken();
 
     const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/bookings`, {
       method: "POST",
