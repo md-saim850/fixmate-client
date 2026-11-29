@@ -74,7 +74,7 @@ export default function BookingsTable() {
             {bookings?.map((booking) => (
               <tr key={booking._id} className="hover:bg-gray-50">
                 <td className="px-5 py-4 font-medium text-gray-900">
-                  {booking.service?.title || "Unknown"}
+                  {booking.serviceTitle || "Unknown"}
                 </td>
 
                 <td className="px-5 py-4 text-gray-600">
@@ -90,7 +90,7 @@ export default function BookingsTable() {
                 </td>
 
                 <td className="px-5 py-4 font-medium text-gray-900">
-                  ৳{booking.amount?.toLocaleString() ?? 0}
+                  ৳{booking.finalAmount?.toLocaleString() ?? 0}
                 </td>
 
                 <td className="px-5 py-4">

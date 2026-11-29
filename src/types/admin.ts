@@ -37,9 +37,7 @@ export interface AdminService {
 
 export interface AdminBooking {
   _id: string;
-  service: {
-    title: string;
-  };
+  serviceTitle:string;
   customer: {
     name: string;
     email?: string;
@@ -50,7 +48,7 @@ export interface AdminBooking {
   serviceDate: string;
   status: BookingStatus;
   paymentStatus: PaymentStatus;
-  amount: number;
+  finalAmount: number;
 }
 
 export interface AdminTransaction {
