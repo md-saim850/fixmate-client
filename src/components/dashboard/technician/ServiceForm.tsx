@@ -16,14 +16,13 @@ import { getClientToken } from "@/lib/get-client-token";
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
 const categories = [
-  "Plumbing",
-  "Electrical",
-  "AC Repair",
-  "Cleaning",
-  "Painting",
-  "Carpentry",
-  "Appliance Repair",
-  "Other",
+  'Smartphone',
+  'Laptop & PC',
+  'AC',
+  'Refrigerator',
+  'TV', 
+  'Washing Machine',
+  'Electrical'
 ];
 
 interface Props {
