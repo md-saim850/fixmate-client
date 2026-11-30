@@ -25,6 +25,7 @@ export default function DashboardSidebar({
   const pathname = usePathname();
   const router = useRouter();
   const [loggingOut, setLoggingOut] = useState(false);
+
   const menus = dashboardMenus[user.role] ?? [];
   const profileActive = pathname === "/dashboard/profile";
 
@@ -43,40 +44,55 @@ export default function DashboardSidebar({
     }
   };
 
-
   return (
     <>
-      {open && (
-        <div
-          onClick={onClose}
-          className="fixed inset-0 z-40 bg-black/40 lg:hidden"
-        />
-      )}
+      {/* Overlay */}
+      <div
+        onClick={onClose}
+        aria-hidden="true"
+        className={`fixed inset-0 z-40 bg-black/40 transition-opacity duration-300 lg:hidden ${
+          open
+            ? "visible opacity-100"
+            : "invisible opacity-0"
+        }`}
+      />
 
+      {/* Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-72 flex-col border-r border-gray-100 bg-white transition-transform duration-300 lg:static lg:translate-x-0 ${
+        aria-label="Dashboard navigation"
+        aria-hidden={!open}
+        className={`fixed inset-y-0 left-0 z-50 flex w-72 flex-col border-r border-gray-100 bg-white shadow-xl transition-transform duration-300 ease-in-out lg:static lg:z-auto lg:translate-x-0 lg:shadow-none ${
           open ? "translate-x-0" : "-translate-x-full"
         }`}
       >
+        {/* Header */}
         <div className="flex h-20 items-center justify-between border-b border-gray-100 px-6">
-          <Link href="/" className="flex items-center gap-2">
+          <Link
+            href="/"
+            onClick={onClose}
+            className="flex items-center gap-2"
+          >
             <div className="flex size-10 items-center justify-center rounded-xl bg-emerald-600 text-white">
               <Wrench size={22} />
             </div>
+
             <span className="text-xl font-bold text-gray-900">
               Fix<span className="text-emerald-600">Mate</span>
             </span>
           </Link>
 
           <button
+            type="button"
             onClick={onClose}
+            aria-label="Close sidebar"
             className="rounded-lg p-2 text-gray-500 hover:bg-gray-100 lg:hidden"
           >
             <X size={20} />
           </button>
         </div>
 
-        <div className="px-4 py-6">
+        {/* Navigation */}
+        <div className="flex-1 overflow-y-auto px-4 py-6">
           <p className="mb-4 px-3 text-xs font-semibold uppercase tracking-wider text-gray-400">
             Workspace
           </p>
@@ -105,7 +121,8 @@ export default function DashboardSidebar({
           </nav>
         </div>
 
-        <div className="mt-auto space-y-2 border-t border-gray-100 p-5">
+        {/* Bottom Actions */}
+        <div className="space-y-2 border-t border-gray-100 p-5">
           <Link
             href="/dashboard/profile"
             onClick={onClose}
@@ -115,7 +132,7 @@ export default function DashboardSidebar({
                 : "text-gray-600 hover:bg-gray-50 hover:text-emerald-700"
             }`}
           >
-            <Settings size={19} /> 
+            <Settings size={19} />
             Profile Settings
           </Link>
 
