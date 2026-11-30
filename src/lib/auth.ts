@@ -1,14 +1,11 @@
 import { betterAuth } from "better-auth";
 import { mongodbAdapter } from "better-auth/adapters/mongodb";
 import { jwt } from "better-auth/plugins";
-import { MongoClient } from "mongodb";
-
-const client = new MongoClient(process.env.MONGODB_URI as string);
-const db = client.db("fixmatedb");
+import { db, client } from "./db";
 
 export const auth = betterAuth({
 
-  database: mongodbAdapter(db),
+  database: mongodbAdapter(db, {client}),
 
   secret: process.env.BETTER_AUTH_SECRET,
   baseURL: process.env.BETTER_AUTH_URL,
@@ -34,7 +31,6 @@ export const auth = betterAuth({
       area: { type: "string", required: true, input: true },
       bio: { type: "string", required: false, input: true },
       avatar: { type: "string", required: false, input: true },
-
     },
   },
 });
