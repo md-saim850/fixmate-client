@@ -76,7 +76,7 @@ export default function Hero() {
                 </p>
               </div>
 
-              <div className="grid grid-cols-4 gap-2 text-center text-[10px] font-semibold">
+              <div className="flex flex-wrap justify-center gap-2 text-center text-[10px] font-semibold">
                 <span className="rounded-lg bg-white/15 p-2">Requested</span>
                 <span className="rounded-lg bg-white/15 p-2">Accepted</span>
                 <span className="rounded-lg bg-white/15 p-2">In progress</span>

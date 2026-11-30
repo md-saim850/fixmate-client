@@ -135,7 +135,7 @@ export default function ServicesTable() {
                 <td className="px-5 py-4">
                   <div className="flex gap-2">
 
-                    {service.approvalStatus === 'rejected' ? (
+                    {service.approvalStatus === 'rejected' || service.approvalStatus === "pending" ? (
                       <button
                         disabled={actionLoading === service._id}
                         onClick={() =>
