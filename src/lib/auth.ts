@@ -24,28 +24,17 @@ export const auth = betterAuth({
 
   user: {
     additionalFields: {
-      bio: {
-        type: "string",
-        required: false,
-      },
-      phone: {
-        type: "string",
-        required: false,
-      },
-      area: {
-        type: "string",
-        required: false,
-      },
-      avatar: {
-        type: "string",
-        required: false,
-      },
       role: {
         type: "string",
-        required: false,
+        required: true,
         defaultValue: "customer",
-        input: false,
+        input: true,
       },
+      phone: { type: "string", required: true, input: true },
+      area: { type: "string", required: true, input: true },
+      bio: { type: "string", required: false, input: true },
+      avatar: { type: "string", required: false, input: true },
+
     },
   },
 });
